@@ -73,8 +73,12 @@ The plugin root is the framework root the harness registry records, so it holds 
   claude plugin install poesis-saf-agentic-organization@poesis-saf
   ```
 
-  The `init` skill commits `.claude/settings.json`, which recommends that marketplace and
-  enables both plugins for everyone who opens the workspace. Its channel follows the plugin's
+  The `init` skill commits `.claude/settings.json`, which recommends that marketplace,
+  enables both plugins for everyone who opens the workspace, and sets
+  `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` (its `env`): Claude Code then runs every subagent in
+  the foreground, so the harness can evaluate each step when its dispatch returns. In a
+  workspace initialised before, the skill shows the missing entry for the user to add and
+  commit: the harness lets no agent write a SAF workspace outside a workflow step. Its channel follows the plugin's
   version: a pre-release names `poesis-saf-preview` (`ref: preview`).
 - **CD** runs on a `v<version>` tag: besides the Copilot plugin, it publishes the Claude Code
   plugin zip in the release, commits the rendered plugin to the orphan branch `claude-plugin`

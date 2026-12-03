@@ -40,15 +40,21 @@ telling the user exactly what to do. Never write anything outside the Git top-le
 Run `git show HEAD:.saf/workspace.yaml` (it fails in a repository with no commit yet, which is
 fine).
 
-- It names `framework: {{PLUGIN_NAME}}`: the workspace is already initialised. Say so and
-  stop.
+- It names `framework: {{PLUGIN_NAME}}`: the workspace is already initialised. Read
+  `.claude/settings.json` and check it against step 3. If it holds every entry, say so and
+  stop. Otherwise do not try to write it: the harness lets no agent write a SAF workspace
+  outside a workflow step. Show the user the entries to add, tell them to add them in their
+  editor and commit the file themselves (`git commit -m "Update the SAF workspace settings"
+  -- .claude/settings.json`), then to start a new session, and stop.
 - It names another framework: stop. A workspace belongs to one framework; do not overwrite it.
 
 ## 3. Prepare the repository plugin settings
 
 `.claude/settings.json` at the top-level recommends the SAF marketplace and enables both SAF
-plugins for everyone who opens the repository. This plugin comes from the **{{MARKETPLACE}}**
-channel, so the file must hold at least:
+plugins for everyone who opens the repository. It also turns Claude Code's background tasks
+off in the workspace: the harness evaluates a step when its dispatch returns, and Claude Code
+otherwise runs a subagent in the background and returns at once, so no step could run. This
+plugin comes from the **{{MARKETPLACE}}** channel, so the file must hold at least:
 
 ```json
 {
@@ -60,13 +66,17 @@ channel, so the file must hold at least:
     "enabledPlugins": {
         "poesis-saf-agentic-harness@{{MARKETPLACE}}": true,
         "{{PLUGIN_NAME}}@{{MARKETPLACE}}": true
+    },
+    "env": {
+        "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1"
     }
 }
 ```
 
 If the file already exists, read it now and keep every other key and entry it holds: add or
-replace only the marketplace entry under `extraKnownMarketplaces` and the two entries under
-`enabledPlugins`. Prepare the final content before step 4; do not write it yet.
+replace only the marketplace entry under `extraKnownMarketplaces`, the two entries under
+`enabledPlugins` and the `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` entry under `env`. Prepare the
+final content before step 4; do not write it yet.
 
 ## 4. Write and commit the marker and the settings
 
@@ -95,7 +105,7 @@ If the commit fails (a pre-commit hook, for example), report its output and stop
 
 ## 5. Hand over
 
-Tell the user the workspace is initialised and that the harness reads the marker when a
-session opens: they must **start a new session** in this folder and select an orchestrator
+Tell the user the workspace is initialised and that the harness reads the marker, and Claude
+Code the settings, when a session opens: they must **start a new session** in this folder and select an orchestrator
 again (`claude --agent <orchestrator>`, one of `{{ORCHESTRATORS}}`), with the same plugin options
 as this session (the same `--plugin-dir` arguments when the plugins are not installed).
