@@ -1,0 +1,50 @@
+SAF Agentic Organization — part of the Systemic Agentic Framework (SAF)
+Copyright 2026 Poesis Cloud and contributors
+
+This product is distributed under the Apache License, Version 2.0.
+You may obtain a copy of the License at <http://www.apache.org/licenses/LICENSE-2.0>
+
+-------------------------------------------------------------------------------
+
+EXTERNAL PREREQUISITES — NOT COVERED BY THIS LICENSE
+-------------------------------------------------------------------------------
+
+This framework depends on the following external components that are distributed
+independently under their own upstream licenses. They are not included in this
+repository and are NOT relicensed under Poesis Cloud's Apache-2.0:
+
+- SE:* specialist bench agents
+    (GitHub Copilot / VS Code extensions — subject to Microsoft / GitHub ToS)
+
+- AI Runway / Azure AI services
+    (Microsoft Azure — subject to Microsoft service agreements)
+
+Users of this framework are responsible for reviewing and accepting the terms
+of each upstream component independently.
+
+-------------------------------------------------------------------------------
+
+THIRD-PARTY CONTENT — NOT COVERED BY THIS LICENSE
+-------------------------------------------------------------------------------
+
+docs/safe-conformance.md quotes short passages from the Scaled Agile Framework
+knowledge base (https://framework.scaledagile.com), © Scaled Agile, Inc., to
+show how this organization maps onto SAFe. Those quotations remain the property
+of Scaled Agile, Inc. and are NOT licensed under the Apache License, Version 2.0.
+
+-------------------------------------------------------------------------------
+
+TRADEMARKS
+-------------------------------------------------------------------------------
+
+Poesis, Generative System Model (GSM), Systemic Intelligence Engine (SIE),
+Organizational Intelligence Platform (OIP), Systemic Intelligence Sourcing (SIS),
+Systemic Agentic Framework (SAF), and Systemic Intelligence Model (SIM) are
+trademarks of Clément Cazaud. They are NOT licensed under the Apache License,
+Version 2.0 (see Section 6 of the License).
+
+SAFe® and Scaled Agile Framework® are registered trademarks of Scaled Agile,
+Inc. This product applies the framework; it is not affiliated with or endorsed
+by Scaled Agile, Inc.
+
+-------------------------------------------------------------------------------
