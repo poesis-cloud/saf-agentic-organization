@@ -44,5 +44,19 @@ def test_bump_creates_then_updates_the_entry(tmp_path: Path) -> None:
     assert catalogue["plugins"][1]["source"]["sha"] == "b" * 40
 
 
+def test_the_claude_code_catalogue_gets_an_https_url_source(tmp_path: Path) -> None:
+    """saf-marketplace#13: `claude plugin update` clones a `github` source over SSH with no HTTPS
+    fallback; a git `url` over HTTPS (same ref and sha) updates without SSH."""
+    path = tmp_path / ".claude-plugin" / "marketplace.json"
+    assert bump_marketplace.main([str(path), "poesis-saf-preview", "1.0.0-alpha.6", "claude-plugin-v1.0.0-alpha.6", SHA]) == 0
+    entry = json.loads(path.read_text(encoding="utf-8"))["plugins"][0]
+    assert entry["source"] == {
+        "source": "url",
+        "url": "https://github.com/poesis-cloud/saf-agentic-organization.git",
+        "ref": "claude-plugin-v1.0.0-alpha.6",
+        "sha": SHA,
+    }
+
+
 def test_bump_usage() -> None:
     assert bump_marketplace.main(["m.json", "poesis-saf", "1.0.0", "plugin-v1.0.0", "short"]) == 2
