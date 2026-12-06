@@ -54,6 +54,8 @@ jobs:
                   repository: poesis-cloud/saf-agentic-harness
                   ref: main
                   path: .harness
+                  # The harness tags: the tests read the oldest release the organization admits.
+                  fetch-depth: 0
 
             - name: Set up Python
               uses: actions/setup-python@v5
