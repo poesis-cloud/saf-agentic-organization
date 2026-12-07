@@ -13,7 +13,9 @@
 # limitations under the License.
 
 # Harness compatibility (harness core spec, Harness compatibility): the PEP 440 range of
-# saf-agentic-harness versions this organization supports. Pre-releases of 1.0.0 are
-# admitted (1.0.0a1 is named), so the next harness pre-release loads without a bump.
+# saf-agentic-harness versions this organization supports. The minimum is the first harness
+# release whose adapters bind every model of conf/model-profiles.conf.yaml (1.0.0a5 for
+# claude-opus-5.5): raise it with the catalogue. It names a pre-release of 1.0.0, so the next
+# harness pre-release loads without a bump.
 
-require: ">=1.0.0a1,<1.1"
+require: ">=1.0.0a5,<1.1"
