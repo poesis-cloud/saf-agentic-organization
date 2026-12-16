@@ -70,7 +70,8 @@ copilot plugin install /tmp/plugin   # try it locally
 ```
 
 `make verify` needs a checkout of [`saf-agentic-harness`](https://github.com/poesis-cloud/saf-agentic-harness)
-at the version `conf/harness.conf.yaml` requires (override the path with `SAF_HARNESS_SRC`).
+with its tags, at a version `conf/harness.conf.yaml` admits (override the path with
+`SAF_HARNESS_SRC`).
 
 ### Changing the organization
 
