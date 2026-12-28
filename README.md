@@ -13,16 +13,16 @@
 
 ## The SAF solution
 
-This repository is one of the three products of the Systemic Agentic Framework (SAF):
+This repository is a product of the Systemic Agentic Framework (SAF), run by another:
 
 | Product | Repository | Role |
 |---|---|---|
 | Agentic Harness | [`saf-agentic-harness`](https://github.com/poesis-cloud/saf-agentic-harness) | the deterministic execution engine, methodology- and host-agnostic |
 | **SAF Agentic Organization** | **this repository** | the SAFe framework application the harness executes |
-| Agentic Workspace | [`saf-agentic-workspace`](https://github.com/poesis-cloud/saf-agentic-workspace) | the shared data plane the harness checks and commits into |
 
-The harness resolves this framework through `FRAMEWORK_DIR` and the workspace through
-`FRAMEWORK_WORKSPACE_DIR`: the three products stay decoupled through environment-anchored paths.
+The workspace is not a product: it is the team's own Git repositories, which the harness checks and
+commits into. The harness resolves this framework through `FRAMEWORK_DIR` and the workspace through
+`FRAMEWORK_WORKSPACE_DIR`: the three stay decoupled through environment-anchored paths.
 
 ## How it works
 
