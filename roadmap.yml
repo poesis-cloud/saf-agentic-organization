@@ -18,4 +18,6 @@ milestones:
       - https://github.com/poesis-cloud/saf-agentic-organization/issues/52
       - https://github.com/poesis-cloud/saf-agentic-organization/issues/53
       - https://github.com/poesis-cloud/saf-agentic-organization/issues/54
+  - version: v1.0.0-beta.1
+    due: "2027-03-15"
   - version: v1.0.0
