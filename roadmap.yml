@@ -2,6 +2,13 @@ scope: product
 name: SAF Agentic Organization
 milestones:
   - version: v0.1.0
+  - version: v1.0.0-alpha.1
+    features:
+      - https://github.com/poesis-cloud/saf-agentic-organization/issues/1
+      - https://github.com/poesis-cloud/saf-agentic-organization/issues/2
+      - https://github.com/poesis-cloud/saf-agentic-organization/issues/3
+      - https://github.com/poesis-cloud/saf-agentic-organization/issues/4
+      - https://github.com/poesis-cloud/saf-agentic-organization/issues/5
   - version: v1.0.0-alpha.7
     current: true
     features:
@@ -12,9 +19,3 @@ milestones:
       - https://github.com/poesis-cloud/saf-agentic-organization/issues/53
       - https://github.com/poesis-cloud/saf-agentic-organization/issues/54
   - version: v1.0.0
-    features:
-      - https://github.com/poesis-cloud/saf-agentic-organization/issues/1
-      - https://github.com/poesis-cloud/saf-agentic-organization/issues/2
-      - https://github.com/poesis-cloud/saf-agentic-organization/issues/3
-      - https://github.com/poesis-cloud/saf-agentic-organization/issues/4
-      - https://github.com/poesis-cloud/saf-agentic-organization/issues/5
